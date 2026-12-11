@@ -30,9 +30,9 @@ npx serve .
 
 ## 資料更新 SOP
 
-卡片資料的唯一來源是 [`data/cards-data.json`](data/cards-data.json)，`index.html` 內嵌的資料由腳本產生，**請勿直接編輯 `index.html` 裡的 DATA 區塊**。
+卡片資料的唯一來源是 [`data/cards-data-1.json`](data/cards-data-1.json) 與 [`data/cards-data-2.json`](data/cards-data-2.json)（`categories` 只放在第 1 個檔，`records` 分散在兩檔），`index.html` 內嵌的資料（deflate 壓縮後以 base64 儲存、頁面載入時解壓）由腳本產生，**請勿直接編輯 `index.html` 裡的 DATA_B64 區塊**。
 
-1. 編輯 `data/cards-data.json`：
+1. 編輯兩個 data 檔：
    - `categories`：分類定義（`label` 分類名稱、`intro` 分類簡介），鍵值即分類代碼，順序即頁面分頁順序
    - `records`：卡片紀錄陣列，陣列順序即分類內排名順序。每筆欄位：
      - `card` 卡名、`issuer` 發卡銀行
@@ -56,11 +56,11 @@ npx serve .
 
 ## 部署到 GitHub Pages
 
-本 repo 已附 GitHub Actions 工作流程（[`.github/workflows/pages.yml`](.github/workflows/pages.yml)），推送到 `main` 分支即自動部署：
+本網站是純靜態頁面，直接以分支部署即可，不需建置流程：
 
 1. 將 repo 推送到 GitHub（見下方「推送到你的 GitHub」）。
-2. 到 GitHub repo 的 **Settings → Pages**，將 **Build and deployment → Source** 設為 **GitHub Actions**。
-3. 之後每次推送到 `main`，Actions 會自動部署，網站網址為 `https://<你的帳號>.github.io/<repo 名稱>/`。
+2. 到 GitHub repo 的 **Settings → Pages**，將 **Build and deployment → Source** 設為 **Deploy from a branch**，Branch 選 `main`、資料夾選 `/ (root)`，按 Save。
+3. 之後每次推送到 `main`，GitHub Pages 會自動更新，網站網址為 `https://<你的帳號>.github.io/<repo 名稱>/`。
 
 ## 推送到你的 GitHub
 
